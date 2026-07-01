@@ -23,12 +23,25 @@ attendance/
 │   ├── generate_report.py  # Core Python calculation and Excel writing logic
 │   └── generate_report_gui.py # Desktop Tkinter GUI script (source)
 ├── templates/
-│   └── Attendance_Report_LNJ_Corporate.xlsx  # Reference template used to copy styling
+│   ├── Attendance_Report_Master_Template.xlsx # Clean, empty master template (ready for other projects!)
+│   └── Attendance_Report_LNJ_Corporate.xlsx   # Original reference template containing May data
 ├── README.md         # Setup and usage instructions (this file)
 ├── Attendance_Report_Generator.exe  # Standalone Desktop GUI Application (no Python needed)
 ├── run_report.bat    # Windows batch script to run the program interactively in console
 └── run_gui.bat       # Windows batch script to run the GUI from Python source
 ```
+
+---
+
+## 📋 Master Empty Template
+
+A clean, blank master template has been created at:
+* **Clean Master Template**: [Attendance_Report_Master_Template.xlsx](file:///Y:/from%20w11/attendance/templates/Attendance_Report_Master_Template.xlsx)
+
+This template has all employee data, dates, statistics, and headers cleared, leaving a single **`Template Employee`** sheet. You can share this file or use it as the base formatting template for other projects.
+
+> [!TIP]
+> **Dynamic Template Sheet Resolution**: The Python script and standalone executable are designed to automatically search the template workbook for the first sheet that is *not* `Summary` or `Daily Combined`. This means you can name your employee template sheet whatever you want (e.g. `Template Employee`, `Blank Sheet`, or `Sample`), and the script will copy its styling dynamically.
 
 ---
 

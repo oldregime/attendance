@@ -419,7 +419,15 @@ def generate_attendance_report(csv_path, template_path, output_path, status_call
             col_idx += 4
 
     # ----------------- EMPLOYEE SHEETS -----------------
-    ws_emp_temp = wb_temp['Awani Kothari']
+    # Find the template employee sheet (first sheet that is not Summary or Daily Combined)
+    emp_temp_name = None
+    for sname in wb_temp.sheetnames:
+        if sname not in ['Summary', 'Daily Combined']:
+            emp_temp_name = sname
+            break
+    if not emp_temp_name:
+        raise ValueError("Could not find any employee template sheet in the template workbook.")
+    ws_emp_temp = wb_temp[emp_temp_name]
     
     for emp in employees:
         log(f"Writing Excel sheet for {emp}...")

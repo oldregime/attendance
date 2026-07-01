@@ -5,9 +5,15 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import datetime
 
+# Determine base directory (handles running as script or compiled bundle)
+if getattr(sys, 'frozen', False):
+    base_dir = os.path.dirname(sys.executable)
+else:
+    base_dir = os.path.dirname(__file__)
+
 # Import generate_attendance_report function from src.generate_report
 # Add src folder to python path to allow clean imports
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.append(os.path.join(base_dir, 'src'))
 try:
     from generate_report import generate_attendance_report
 except ImportError:
@@ -46,7 +52,7 @@ class AttendanceApp:
         # State variables
         self.csv_path = tk.StringVar()
         self.output_path_var = tk.StringVar()
-        self.template_path = os.path.join(os.path.dirname(__file__), "templates", "Attendance_Report_LNJ_Corporate.xlsx")
+        self.template_path = os.path.join(base_dir, "templates", "Attendance_Report_LNJ_Corporate.xlsx")
         
         self.build_ui()
         
@@ -157,7 +163,7 @@ class AttendanceApp:
             
             # Setup output file name
             csv_name = os.path.splitext(os.path.basename(csv_file))[0]
-            outputs_dir = os.path.join(os.path.dirname(__file__), "outputs")
+            outputs_dir = os.path.join(base_dir, "outputs")
             if not os.path.exists(outputs_dir):
                 os.makedirs(outputs_dir)
                 
