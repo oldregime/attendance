@@ -2,7 +2,12 @@
 setlocal
 title Launching Attendance GUI...
 
-:: Check for Python
+echo ===================================================
+echo   LNJ Corporate Attendance Report GUI Launcher
+echo ===================================================
+echo.
+
+:: 1. Check for Python
 where python >nul 2>nul
 if %errorlevel% neq 0 (
     echo [ERROR] Python is not installed or not added to your system PATH.
@@ -11,7 +16,7 @@ if %errorlevel% neq 0 (
     exit /b
 )
 
-:: Check and install dependencies
+:: 2. Check and install dependencies
 echo Checking dependencies...
 python -c "import pandas, openpyxl" >nul 2>nul
 if %errorlevel% neq 0 (
@@ -24,7 +29,13 @@ if %errorlevel% neq 0 (
     )
 )
 
-:: Launch GUI in background (using pythonw) and exit console
+:: 3. Launch GUI
 echo Launching GUI...
-start pythonw generate_report_gui.py
-exit
+python generate_report_gui.py
+if %errorlevel% neq 0 (
+    echo.
+    echo [ERROR] The GUI program exited with an error code.
+    echo Please see the error messages above for details.
+    echo.
+    pause
+)
